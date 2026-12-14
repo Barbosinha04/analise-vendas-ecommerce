@@ -1,77 +1,64 @@
-# Projeto Final: Análise de Vendas E-commerce
+<div align="center">
 
-**Autor:** Gabriel Vendiciano Barbosa
-**Curso:** Data Science
+# 📈 Análise de Vendas · E-commerce
 
----
+**Pipeline de Data Science: preparação dos dados, análise exploratória, teste ANOVA e previsão de faturamento.**
 
-## 1. Objetivo do Projeto
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
 
-Realizar uma análise detalhada sobre um conjunto de dados de vendas de uma empresa de e-commerce para identificar padrões, extrair insights e desenvolver um modelo de machine learning capaz de prever o faturamento futuro.
+![R²](https://img.shields.io/badge/R²-0.94-22c55e?style=flat-square)
+![ANOVA](https://img.shields.io/badge/ANOVA-p_<_0.0001-3b82f6?style=flat-square)
+![Seaborn](https://img.shields.io/badge/gráficos-Seaborn-4c72b0?style=flat-square)
 
----
-
-## 2. Metodologia
-
-O projeto foi estruturado nas seguintes etapas:
-
-1.  **Preparação dos Dados:** Criação de um dataset sintético e realização de limpeza e formatação.
-2.  **Análise Exploratória (EDA):** Investigação dos dados através de estatísticas descritivas e visualizações gráficas.
-3.  **Teste de Hipótese:** Aplicação do teste ANOVA para verificar a relevância estatística da variável "Categoria".
-4.  **Modelagem Preditiva:** Desenvolvimento de um modelo de Regressão Linear para prever o `Valor_Total` das vendas.
+</div>
 
 ---
 
-## 3. Análise Exploratória: Principais Descobertas
+**Autor:** Gabriel Vendiciano Barbosa · Projeto final do curso de Data Science
 
+## 🎯 Objetivo
 
+Analisar as vendas de um e-commerce para encontrar padrões e treinar um modelo que preveja o faturamento.
 
-* Observa-se uma clara sazonalidade, com picos de vendas nos meses de Novembro e Dezembro, consistentes com os períodos de Black Friday e Natal.
+> Os dados são **sintéticos**, gerados pelo próprio script (2 anos de vendas, 4 categorias, com sazonalidade de Black Friday e Natal).
 
+## 🔬 Etapas
 
+1. **Preparação dos dados:** geração, limpeza, remoção de duplicados e ordenação por data.
+2. **Análise exploratória:** estatísticas descritivas e gráficos salvos em `graficos/`.
+3. **Teste de hipótese (ANOVA):** a categoria influencia o valor da venda?
+4. **Modelo:** Regressão Linear para prever o `Valor_Total`.
 
-* A categoria "Eletrônicos" domina o faturamento, devido ao seu alto valor agregado por item.
+## 📊 Resultados
 
----
+- 📅 **Sazonalidade clara:** picos em novembro e dezembro (Black Friday e Natal).
+- 💻 **Eletrônicos** domina o faturamento por causa do alto valor por item.
+- 🧪 **ANOVA com p-valor < 0.0001:** a categoria tem impacto estatisticamente significativo no valor da venda.
 
-## 4. Teste de Hipótese (ANOVA)
+| Métrica | Valor |
+|---|---|
+| **R²** | 0.9416 |
+| **MAE** | 1081.79 |
+| **MSE** | 2 505 676.43 |
 
-**Questão:** A categoria de um produto tem um impacto estatisticamente significativo no valor total da venda?
+O modelo explica cerca de **94%** da variação no valor das vendas.
 
-* **Hipótese Nula (H0):** As médias de vendas são iguais para todas as categorias.
-* **Resultado:** O teste ANOVA apresentou um **p-valor < 0.0001**.
-* **Conclusão:** Rejeitamos a hipótese nula. Existe uma diferença estatisticamente significativa no valor das vendas entre as diferentes categorias de produtos, confirmando que esta é uma variável importante para o modelo.
+## 🚀 Como rodar
 
----
+```bash
+git clone https://github.com/Barbosinha04/analise-vendas-ecommerce.git
+cd analise-vendas-ecommerce
+pip install pandas numpy matplotlib seaborn scipy scikit-learn
+python projeto.py
+```
 
-## 5. Modelo de Machine Learning: Previsão de Vendas
+## 🔭 Próximos passos
 
-Foi treinado um modelo de **Regressão Linear** para prever o valor das vendas.
-
-**Resultados da Avaliação:**
-
-| Métrica                 | Valor    |
-| ----------------------- | -------- |
-| **R-squared (R²)** | 0.9416   |
-| **Mean Absolute Error** | 1081.79  |
-| **Mean Squared Error** | 2505676.43 |
-
-* O **R² de 0.9416** indica que o modelo consegue explicar aproximadamente 94% da variabilidade no valor das vendas, demonstrando um ótimo ajuste aos dados.
-
----
-
-## 6. Conclusões e Próximos Passos
-
-**Conclusões:**
-* As vendas possuem forte influência da sazonalidade e da categoria do produto.
-* A categoria "Eletrônicos" é o principal motor de receita da empresa.
-* O modelo de Regressão Linear se mostrou eficaz para prever o faturamento com alta precisão.
-
-**Próximos Passos:**
-* Incorporar dados externos, como investimentos em marketing ou feriados regionais.
-* Testar modelos mais robustos (ex: Gradient Boosting, Redes Neurais).
-* Desenvolver um modelo específico para prever a quantidade de unidades vendidas.
-
----
-
-## Obrigado!
+- Incluir dados externos (marketing, feriados regionais)
+- Testar modelos mais robustos (Gradient Boosting, redes neurais)
+- Prever também a quantidade de unidades vendidas
